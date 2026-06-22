@@ -20,7 +20,7 @@ jobs:
     name: TypeScript
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v6
         with:
@@ -35,7 +35,7 @@ jobs:
     name: Policy Pack
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v6
         with:
@@ -59,10 +59,10 @@ jobs:
       contents: read
       security-events: write   # upload SARIF to GitHub Security tab
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Scan gitops YAML files
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: gitops/
@@ -95,7 +95,7 @@ jobs:
       id-token: write    # required for AWS OIDC
       pull-requests: write  # allow pulumi/actions to post PR comment
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v6
         with:
@@ -116,7 +116,7 @@ jobs:
           aws-region: us-east-1
 
       - name: Pulumi preview
-        uses: pulumi/actions@v6
+        uses: pulumi/actions@v7
         with:
           command: preview
           stack-name: dev
